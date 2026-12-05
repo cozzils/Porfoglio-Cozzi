@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import { SITE } from '../site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Luca Cozzi - Siti web e automazioni per PMI a Brescia" description="Sviluppo siti web che portano richieste e piccole automazioni per le PMI di Brescia. Parti da un controllo gratuito del sito che hai oggi.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="chip"><span class="dot"></span> Disponibile per nuovi progetti · Brescia e provincia</p>
+        <h1>Il sito della tua azienda deve <span class="accent">portarti richieste.</span></h1>
+        <p class="lead">Sviluppo siti web e piccole automazioni per le PMI bresciane. Si parte da un controllo gratuito del sito che hai oggi: ti dico cosa ti fa perdere contatti, anche se poi non lavoriamo insieme.</p>
+        <div class="actions">
+          <a class="btn btn-p" href="#contatti">Controllo gratuito del tuo sito</a>
+          <a class="btn btn-g" href="#servizi">Vedi i servizi</a>
+        </div>
+      </div>
+      <Scene />
+    </div>
+  </section>
+
+  <section class="sec" id="servizi">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Servizi</p>
+        <h2>Tre modi per iniziare, a prezzo chiaro.</h2>
+        <p>Ogni lavoro ha un perimetro scritto, un prezzo fisso e una consegna verificata. Niente sorprese a fine progetto.</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-reveal>
+          <span class="badge">Offerta 1</span>
+          <h3>Sito che porta richieste</h3>
+          <ul>
+            <li>Fino a 5 pagine, ottimizzato per telefono</li>
+            <li>SEO di base e locale (Brescia)</li>
+            <li>Modulo contatti con invio email</li>
+            <li>Privacy e cookie policy da far validare</li>
+            <li>Pubblicazione e 30 giorni di assistenza</li>
+          </ul>
+          <p class="meta">Tempi indicativi: 4-5 settimane</p>
+          <p>Prezzo: <span class="ph">[PREZZO DA DEFINIRE]</span></p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="badge">Offerta 2</span>
+          <h3>Controllo del sito</h3>
+          <ul>
+            <li>Velocita' da telefono, SEO tecnico, HTTPS</li>
+            <li>Verifica di modulo contatti e cookie</li>
+            <li>Report di 2-3 pagine con 5 priorita'</li>
+            <li>Facoltativo: pacchetto correzioni</li>
+          </ul>
+          <p class="meta">Il report iniziale e' gratuito</p>
+          <p>Pacchetto correzioni: <span class="ph">[PREZZO DA DEFINIRE]</span></p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="badge">Offerta 3 · demo in costruzione</span>
+          <h3>Risposta in 5 minuti alle richieste</h3>
+          <ul>
+            <li>Una richiesta dal modulo viene letta e classificata</li>
+            <li>Risposta automatica che dichiara di essere un assistente</li>
+            <li>Avviso al titolare con il riassunto</li>
+            <li>Prova su 20 richieste prima di attivarla</li>
+          </ul>
+          <p class="meta">Prima demo con dati finti in arrivo</p>
+          <p>Prezzo: <span class="ph">[PREZZO DA DEFINIRE]</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="metodo">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Come lavoro</p>
+        <h2>Capisco, propongo, costruisco, verifico.</h2>
+      </div>
+      <ol class="steps">
+        <li data-reveal><strong>Capisco</strong><p>Una chiamata di 20 minuti: cosa vendi, a chi, cosa non funziona oggi.</p></li>
+        <li data-reveal><strong>Propongo</strong><p>Una pagina con cosa faccio, tempi e prezzo fisso. Decidi tu.</p></li>
+        <li data-reveal><strong>Costruisco</strong><p>Soluzioni semplici, senza dipendenze inutili. Ti mostro i passaggi.</p></li>
+        <li data-reveal><strong>Verifico e consegno</strong><p>Controllo velocita', accessibilita' e moduli prima di pubblicare. Poi assistenza.</p></li>
+      </ol>
+      <p class="muted" style="margin-top:28px">Uso l'AI come assistente di sviluppo, ma il codice lo eseguo e lo verifico io.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="caso-studio">
+    <div class="wrap case">
+      <div data-reveal>
+        <p class="eyebrow">Caso studio</p>
+        <h2>AF Elektra, Castenedolo (BS)</h2>
+        <p class="muted" style="margin-top:14px">Sito B2B per un'azienda di elettronica industriale: catalogo prodotti, pagine di presentazione e richiesta di preventivo dal sito.</p>
+        <div class="facts">
+          <div><b>Pagine</b>Home, chi siamo, catalogo, casi studio, contatti, privacy, cookie</div>
+          <div><b>Funzioni</b>Catalogo, filtri, mappa, richiesta preventivo</div>
+          <div><b>Controlli</b>Lint, typecheck, build, audit dipendenze</div>
+          <div><b>Stato</b>In pubblicazione sul dominio del cliente</div>
+        </div>
+        <blockquote class="quote"><span class="ph">[TESTIMONIANZA DEL CLIENTE: DA INSERIRE, con permesso scritto]</span></blockquote>
+      </div>
+      <div class="shot" data-reveal><span class="ph">[SCREENSHOT DEL SITO AF ELEKTRA: DA INSERIRE]</span></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="chi-sono">
+    <div class="wrap about">
+      <div data-reveal>
+        <p class="eyebrow">Chi sono</p>
+        <h2>Luca Cozzi, 18 anni, Brescia.</h2>
+        <div class="shot" style="margin-top:24px;aspect-ratio:4/3"><span class="ph">[FOTO: DA INSERIRE]</span></div>
+      </div>
+      <div data-reveal>
+        <p>Sono un tecnico informatico di Brescia. Costruisco siti web e automazioni, e uso l'AI per lavorare piu' in fretta senza perdere il controllo di quello che consegno.</p>
+        <p>Non prometto di sapere tutto: capisco il problema, scelgo lo strumento piu' semplice e consegno qualcosa che funziona.</p>
+        <ol class="tl" style="margin-top:28px">
+          <li><strong>Apprendista sviluppatore</strong> · OlaMedia<br><small>PHP/Laravel, MariaDB, deploy su Plesk</small></li>
+          <li><strong>IFTS, programmazione database e AI</strong><br><small>2026-2027, in alternanza scuola/azienda</small></li>
+          <li><strong>Stage formativo, 2 anni</strong> · Dacuna Studio<br><small>Marketing, comunicazione, rapporto con i clienti</small></li>
+          <li><strong>Diploma di tecnico informatico</strong> · CFP Zanardelli, Brescia</li>
+        </ol>
+      </div>
+    </div>
+    <div class="wrap projects">
+      <article class="card" data-reveal><span class="badge">Online</span><h3>Life Hub</h3><p class="muted">App Django per spese, task, note e calendario, con 166 test automatici.</p></article>
+      <article class="card" data-reveal><span class="badge">Personale</span><h3>Second brain</h3><p class="muted">Archivio di note con metodo PARA, gestito con agenti AI.</p></article>
+      <article class="card" data-reveal><span class="badge">In costruzione</span><h3>Automazioni n8n</h3><p class="muted">Prototipi di flussi per PMI. Demo con dati finti in arrivo.</p></article>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contatti">
+    <div class="wrap form-grid">
+      <div data-reveal>
+        <p class="eyebrow">Contatti</p>
+        <h2>Vuoi un controllo gratuito del tuo sito?</h2>
+        <p class="muted" style="margin:14px 0 22px">Scrivimi l'indirizzo del sito: ti rispondo con un report breve. Se preferisci parlarne a voce, prenota una call di 20 minuti.</p>
+        {SITE.bookingUrl
+          ? <a class="btn btn-g" href={SITE.bookingUrl} rel="noopener">Prenota una call</a>
+          : <p><span class="ph">[LINK PRENOTAZIONE CALL: DA INSERIRE]</span></p>}
+        <p style="margin-top:22px" class="muted">Oppure scrivi a <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <form id="contact-form" data-endpoint={SITE.formEndpoint} data-email={SITE.email} novalidate data-reveal>
+        <label>Nome<input name="nome" required autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Azienda e sito web (se c'e')<input name="sito" autocomplete="organization" /></label>
+        <label>Cosa vuoi migliorare?<textarea name="messaggio" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Non compilare<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="check"><input type="checkbox" name="privacy" required /> <span>Ho letto l'<a href={`${base}/privacy/`}>informativa privacy</a>.</span></label>
+        <button class="btn btn-p" type="submit">Invia la richiesta</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // modulo contatti: invio al servizio configurato; se e' ancora un placeholder, apre la posta
+    const f = document.getElementById('contact-form') as HTMLFormElement | null;
+    const st = document.getElementById('form-status');
+    f?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      if (d.get('_gotcha')) return;
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      const ep = f.dataset.endpoint || '';
+      if (!ep || ep.includes('DA_COMPLETARE')) {
+        const body = `Nome: ${d.get('nome')}%0D%0AEmail: ${d.get('email')}%0D%0ASito: ${d.get('sito')}%0D%0A%0D%0A${encodeURIComponent(String(d.get('messaggio')))}`;
+        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Controllo gratuito del sito')}&body=${body}`;
+        if (st) st.textContent = 'Si apre il tuo programma di posta per inviare la richiesta.';
+        return;
+      }
+      try {
+        const r = await fetch(ep, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error();
+        f.reset(); if (st) st.textContent = 'Grazie! Ti rispondo entro 2 giorni lavorativi.';
+      } catch { if (st) st.textContent = `Invio non riuscito. Scrivimi a ${f.dataset.email}.`; }
+    });
+
+    // animazioni di comparsa (GSAP caricato in lazy-load, disattivato con prefers-reduced-motion)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const run = async () => {
+        const { gsap } = await import('gsap');
+        const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          gsap.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+        });
+      };
+      const idle = (window as any).requestIdleCallback || ((fn: () => void) => setTimeout(fn, 800));
+      window.addEventListener('load', () => idle(run, { timeout: 2500 }), { once: true });
+    }
+  </script>
+</Base>
