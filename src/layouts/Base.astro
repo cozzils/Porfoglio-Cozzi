@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
+import Star from '../components/Star.astro';
 import { SITE } from '../site';
-interface Props { title: string; description: string; path?: string; noindex?: boolean }
+interface Props { title: string; description: string; path?: string; noindex?: boolean; bare?: boolean }
 const { title, description, path = '', noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(path, SITE.url).href;
@@ -10,7 +11,7 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Person', name: 'Luca Cozzi', url: SITE.url, sameAs: [SITE.github], jobTitle: 'Sviluppatore web', address: { '@type': 'PostalAddress', addressRegion: 'BS', addressCountry: 'IT' } },
-    { '@type': 'ProfessionalService', name: 'Luca Cozzi - Siti web e automazioni per PMI', url: SITE.url, areaServed: { '@type': 'AdministrativeArea', name: 'Provincia di Brescia' }, serviceType: ['Sviluppo siti web', 'Audit del sito', 'Automazioni per PMI'] },
+    { '@type': 'ProfessionalService', name: 'Luca Cozzi - Siti web e automazioni per PMI', url: SITE.url, areaServed: { '@type': 'AdministrativeArea', name: 'Provincia di Brescia' }, serviceType: ['Sviluppo siti web', 'Controllo del sito', 'Automazioni per PMI'] },
   ],
 };
 ---
@@ -21,10 +22,12 @@ const ld = {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#0b0d14" />
+  <meta name="theme-color" content="#F3EEE3" />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical} />
-  <link rel="icon" type="image/svg+xml" href={`${base}/brand/logo-icon.svg`} />
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/league-gothic-400-latin.woff2`} />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/schibsted-grotesk-latin.woff2`} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:title" content={title} />
@@ -33,27 +36,34 @@ const ld = {
   <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <!-- Analytics: [DA ATTIVARE] Cloudflare Web Analytics o GoatCounter (senza cookie). Inserire qui lo snippet dopo l'OK. -->
+  <!-- Analytics: [DA ATTIVARE] Cloudflare Web Analytics o GoatCounter (senza cookie). -->
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
-  <header class="hdr">
-    <div class="wrap hdr-in">
-      <a class="brand" href={`${base}/`}><img src={`${base}/brand/logo-icon.svg`} alt="" width="34" height="34" /> Luca Cozzi</a>
+  <div class="wordmark" aria-hidden="true">
+    <div class="wm-track">
+      <span>Luca Cozzi <Star /></span><span>Luca Cozzi <Star /></span><span>Luca Cozzi <Star /></span><span>Luca Cozzi <Star /></span>
+    </div>
+  </div>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="mono-lc" href={`${base}/`} aria-label="LC, Luca Cozzi, home">LC</a>
+      <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <span class="avail"><Star /> Disponibile per nuovi progetti</span>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Principale">
         <a href={`${base}/#servizi`}>Servizi</a>
-        <a href={`${base}/#metodo`}>Come lavoro</a>
+        <a href={`${base}/#metodo`}>Metodo</a>
         <a href={`${base}/#caso-studio`}>Caso studio</a>
         <a href={`${base}/#chi-sono`}>Chi sono</a>
-        <a class="cta" href={`${base}/#contatti`}>Controllo gratuito</a>
+        <a href={`${base}/#contatti`}>Contatti</a>
       </nav>
     </div>
   </header>
   <main id="main"><slot /></main>
   <footer>
-    <div class="wrap">
-      <div>© 2026 Luca Cozzi · Brescia · <span class="ph">{SITE.vat}</span></div>
+    <div class="links">
+      <span>© 2026 Luca Cozzi, Brescia · <span class="ph">{SITE.vat}</span></span>
       <nav aria-label="Link utili">
         <a href={SITE.github} rel="noopener noreferrer" target="_blank">GitHub</a>
         <a href={`mailto:${SITE.email}`}>Email</a>
@@ -61,6 +71,7 @@ const ld = {
         <a href={`${base}/privacy/`}>Privacy</a>
       </nav>
     </div>
+    <div class="big" aria-hidden="true">Luca Cozzi</div>
   </footer>
   <script>
     const b = document.querySelector('.menu-btn');

@@ -1,0 +1,17 @@
+{
+  "name": "Luca Cozzi - portfolio",
+  "northStar": "Cartoleria in serigrafia: nome enorme, adesivi, cursore 3D.",
+  "motion": {
+    "marquee": "translateX lineare 38-46s, solo con movimento consentito",
+    "hero-rise": "righe del titolo salgono da clip, 1s ease expo.out",
+    "reveal": "GSAP lazy alla prima interazione: solo spostamenti, contenuto sempre visibile",
+    "cursor3d": "Three.js lazy alla prima interazione o dopo 10s; segue il puntatore"
+  },
+  "elevation": "flat: nessuna ombra",
+  "breakpoints": { "tablet": "860px" },
+  "rules": [
+    "Sezione = campo colore intero (carta, cobalto, lime, rosa)",
+    "Segnaposto sempre visibili: giallo con bordo tratteggiato",
+    "Niente eyebrow, niente numeri di sezione, niente card uguali"
+  ]
+}

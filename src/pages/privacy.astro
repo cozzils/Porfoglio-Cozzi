@@ -2,21 +2,21 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 ---
-<Base title="Informativa privacy - Luca Cozzi" description="Come tratto i dati inviati tramite il modulo contatti." path="privacy/" noindex>
-  <div class="wrap legal">
-    <p class="ph">BOZZA: questo testo va fatto validare da un consulente prima della pubblicazione.</p>
-    <h1 style="font-size:2.2rem;margin-top:18px">Informativa privacy</h1>
-    <h2>Titolare del trattamento</h2>
+<Base title="Informativa privacy · Luca Cozzi" description="Come tratto i dati inviati tramite il modulo contatti." path="privacy/" noindex>
+  <div class="legal">
+    <p><span class="ph">BOZZA: questo testo va fatto validare da un consulente prima della pubblicazione.</span></p>
+    <h1 class="cn" style="font-size:clamp(4rem,12vw,9rem);margin-top:18px;color:var(--cobalt)">Informativa privacy</h1>
+    <h2 class="it">Titolare del trattamento</h2>
     <p>Luca Cozzi, Brescia. Contatto: {SITE.email}. <span class="ph">[DATI FISCALI DA INSERIRE]</span></p>
-    <h2>Dati trattati e finalita'</h2>
-    <p>Nome, email, azienda/sito e messaggio inviati tramite il modulo, usati solo per rispondere alla richiesta. Base giuridica: misure precontrattuali su richiesta dell'interessato.</p>
-    <h2>Conservazione</h2>
+    <h2 class="it">Dati trattati e finalità</h2>
+    <p>Nome, email, indirizzo del sito e messaggio inviati tramite il modulo, usati solo per rispondere alla richiesta. Base giuridica: misure precontrattuali su richiesta dell'interessato.</p>
+    <h2 class="it">Conservazione</h2>
     <p><span class="ph">[PERIODO DI CONSERVAZIONE DA DEFINIRE]</span></p>
-    <h2>Fornitori</h2>
+    <h2 class="it">Fornitori</h2>
     <p>Il modulo usa un servizio di invio form: <span class="ph">[NOME DEL SERVIZIO E SEDE DEI DATI: DA INSERIRE dopo la scelta]</span>. Se il modulo apre il programma di posta, i dati passano solo dal tuo provider di posta.</p>
-    <h2>Cookie e statistiche</h2>
+    <h2 class="it">Cookie e statistiche</h2>
     <p>Il sito non usa cookie di profilazione. Le statistiche, se attivate, sono senza cookie: <span class="ph">[DA AGGIORNARE quando si sceglie lo strumento]</span>.</p>
-    <h2>I tuoi diritti</h2>
+    <h2 class="it">I tuoi diritti</h2>
     <p>Puoi chiedere accesso, rettifica o cancellazione scrivendo all'indirizzo sopra, e proporre reclamo al Garante per la protezione dei dati personali.</p>
   </div>
 </Base>

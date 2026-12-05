@@ -1,159 +1,166 @@
 ---
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
+import Star from '../components/Star.astro';
 import { SITE } from '../site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const probs = ['Sito lento da telefono', 'Modulo che non invia', 'Nessuna anteprima quando lo condividi', 'Google non ti trova', 'Cookie fuori regola', 'Nessun modo di prenotare'];
+const arrow = 'M5 12h14M13 6l6 6-6 6';
 ---
-<Base title="Luca Cozzi - Siti web e automazioni per PMI a Brescia" description="Sviluppo siti web che portano richieste e piccole automazioni per le PMI di Brescia. Parti da un controllo gratuito del sito che hai oggi.">
+<Base title="Luca Cozzi · Siti web che portano richieste, a Brescia" description="Sviluppo siti web e piccole automazioni per le PMI di Brescia. Parti dal controllo gratuito del sito che hai oggi: ti dico cosa ti fa perdere richieste.">
+
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="chip"><span class="dot"></span> Disponibile per nuovi progetti · Brescia e provincia</p>
-        <h1>Il sito della tua azienda deve <span class="accent">portarti richieste.</span></h1>
-        <p class="lead">Sviluppo siti web e piccole automazioni per le PMI bresciane. Si parte da un controllo gratuito del sito che hai oggi: ti dico cosa ti fa perdere contatti, anche se poi non lavoriamo insieme.</p>
-        <div class="actions">
-          <a class="btn btn-p" href="#contatti">Controllo gratuito del tuo sito</a>
-          <a class="btn btn-g" href="#servizi">Vedi i servizi</a>
+        <h1>
+          <span class="l"><span class="it">Siti web</span></span>
+          <span class="l"><span class="cn">che portano</span></span>
+          <span class="l"><span class="cn blue">richieste.</span></span>
+        </h1>
+        <div class="hero-copy">
+          <p>Sono Luca, sviluppatore di Brescia. Guardo il sito della tua azienda, ti dico cosa ti fa perdere contatti e, se vuoi, lo sistemo. Il controllo è gratis.</p>
+          <a class="pill" href="#contatti">Controllo gratuito
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+          </a>
         </div>
       </div>
-      <Scene />
+      <Scene>
+        <span class="st pink" style="--r:7deg;top:6%;right:0">Per PMI di Brescia</span>
+        <span class="st cobalt" style="--r:-6deg;bottom:30%;right:-2%">Prezzo fisso, scritto</span>
+        <span class="eyes" style="--r:-8deg;top:2%;left:4%" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
+        <a class="badge" style="left:2%;bottom:0" href="#contatti" aria-label="Controllo gratuito del tuo sito senza impegno">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#ring" textLength="230" lengthAdjust="spacing" style="font-size:11px">Controllo gratuito · del tuo sito · senza impegno · </textPath></text></svg>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      </Scene>
     </div>
   </section>
+
+  <div class="strip" aria-label="Cosa controllo nel tuo sito">
+    <div class="wm-track">
+      {[0,1].map(() => <span>{probs.map(p => <><span style="display:contents">{p}</span><Star /></>)}</span>)}
+    </div>
+  </div>
 
   <section class="sec" id="servizi">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Servizi</p>
-        <h2>Tre modi per iniziare, a prezzo chiaro.</h2>
-        <p>Ogni lavoro ha un perimetro scritto, un prezzo fisso e una consegna verificata. Niente sorprese a fine progetto.</p>
-      </div>
-      <div class="cards">
-        <article class="card" data-reveal>
-          <span class="badge">Offerta 1</span>
-          <h3>Sito che porta richieste</h3>
-          <ul>
-            <li>Fino a 5 pagine, ottimizzato per telefono</li>
-            <li>SEO di base e locale (Brescia)</li>
-            <li>Modulo contatti con invio email</li>
-            <li>Privacy e cookie policy da far validare</li>
-            <li>Pubblicazione e 30 giorni di assistenza</li>
-          </ul>
-          <p class="meta">Tempi indicativi: 4-5 settimane</p>
-          <p>Prezzo: <span class="ph">[PREZZO DA DEFINIRE]</span></p>
-        </article>
-        <article class="card" data-reveal>
-          <span class="badge">Offerta 2</span>
-          <h3>Controllo del sito</h3>
-          <ul>
-            <li>Velocita' da telefono, SEO tecnico, HTTPS</li>
-            <li>Verifica di modulo contatti e cookie</li>
-            <li>Report di 2-3 pagine con 5 priorita'</li>
-            <li>Facoltativo: pacchetto correzioni</li>
-          </ul>
-          <p class="meta">Il report iniziale e' gratuito</p>
-          <p>Pacchetto correzioni: <span class="ph">[PREZZO DA DEFINIRE]</span></p>
-        </article>
-        <article class="card" data-reveal>
-          <span class="badge">Offerta 3 · demo in costruzione</span>
-          <h3>Risposta in 5 minuti alle richieste</h3>
-          <ul>
-            <li>Una richiesta dal modulo viene letta e classificata</li>
-            <li>Risposta automatica che dichiara di essere un assistente</li>
-            <li>Avviso al titolare con il riassunto</li>
-            <li>Prova su 20 richieste prima di attivarla</li>
-          </ul>
-          <p class="meta">Prima demo con dati finti in arrivo</p>
-          <p>Prezzo: <span class="ph">[PREZZO DA DEFINIRE]</span></p>
-        </article>
-      </div>
+      <h2><span class="cn">Tre modi</span> <span class="it">per iniziare.</span></h2>
+      <p class="lede">Perimetro scritto, prezzo fisso, consegna verificata. Niente sorprese a fine progetto.</p>
+    </div>
+    <div class="list">
+      <article class="row" data-reveal>
+        <div><h3 class="cn">Sito che porta richieste</h3><span class="sub">fino a 5 pagine, da telefono, trovabile</span></div>
+        <ul>
+          <li>SEO di base e locale (Brescia)</li>
+          <li>Modulo contatti con invio email</li>
+          <li>Privacy e cookie da far validare</li>
+          <li>Pubblicazione e 30 giorni di assistenza</li>
+        </ul>
+        <div class="side"><span class="ph">[PREZZO DA DEFINIRE]</span><span>Tempi indicativi: 4-5 settimane</span></div>
+      </article>
+      <article class="row" data-reveal>
+        <div><h3 class="cn">Controllo del sito</h3><span class="sub">il report è gratis</span></div>
+        <ul>
+          <li>Velocità da telefono, SEO tecnico, HTTPS</li>
+          <li>Modulo contatti e cookie verificati</li>
+          <li>2-3 pagine con le 5 priorità</li>
+          <li>Facoltativo: pacchetto correzioni</li>
+        </ul>
+        <div class="side"><span class="ph">[PREZZO CORREZIONI DA DEFINIRE]</span><span>Report in circa 48 ore lavorative (indicativo)</span></div>
+      </article>
+      <article class="row" data-reveal>
+        <div><h3 class="cn">Risposta in 5 minuti</h3><span class="sub">alle richieste che arrivano dal sito</span></div>
+        <ul>
+          <li>La richiesta viene letta e classificata</li>
+          <li>Risposta che dichiara di essere un assistente</li>
+          <li>Avviso al titolare con il riassunto</li>
+          <li>Prova su 20 richieste prima di attivarla</li>
+        </ul>
+        <div class="side"><span class="st lime" style="--r:-4deg">Demo in costruzione</span><span class="ph">[PREZZO DA DEFINIRE]</span></div>
+      </article>
     </div>
   </section>
 
-  <section class="sec alt" id="metodo">
+  <section class="sec blue" id="metodo">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Come lavoro</p>
-        <h2>Capisco, propongo, costruisco, verifico.</h2>
+      <h2><span class="it">Come</span> <span class="cn">lavoro.</span></h2>
+      <div class="steps">
+        <div class="step"><b data-wipe>Capisco.</b><p>Una chiamata di 20 minuti: cosa vendi, a chi, cosa non funziona oggi.</p></div>
+        <div class="step"><b data-wipe>Propongo.</b><p>Una pagina con cosa faccio, tempi e prezzo fisso. Decidi tu.</p></div>
+        <div class="step"><b data-wipe>Costruisco.</b><p>Soluzioni semplici, senza pezzi inutili. Ti mostro i passaggi.</p></div>
+        <div class="step"><b data-wipe>Verifico.</b><p>Velocità, accessibilità e moduli controllati prima di pubblicare. Poi assistenza.</p></div>
       </div>
-      <ol class="steps">
-        <li data-reveal><strong>Capisco</strong><p>Una chiamata di 20 minuti: cosa vendi, a chi, cosa non funziona oggi.</p></li>
-        <li data-reveal><strong>Propongo</strong><p>Una pagina con cosa faccio, tempi e prezzo fisso. Decidi tu.</p></li>
-        <li data-reveal><strong>Costruisco</strong><p>Soluzioni semplici, senza dipendenze inutili. Ti mostro i passaggi.</p></li>
-        <li data-reveal><strong>Verifico e consegno</strong><p>Controllo velocita', accessibilita' e moduli prima di pubblicare. Poi assistenza.</p></li>
-      </ol>
-      <p class="muted" style="margin-top:28px">Uso l'AI come assistente di sviluppo, ma il codice lo eseguo e lo verifico io.</p>
+      <div class="note"><span class="st lime" style="--r:-3deg">Il codice lo eseguo io</span><p>Uso l'AI come assistente, ma ogni riga la provo e la controllo prima di consegnarla.</p></div>
     </div>
   </section>
 
-  <section class="sec" id="caso-studio">
-    <div class="wrap case">
-      <div data-reveal>
-        <p class="eyebrow">Caso studio</p>
-        <h2>AF Elektra, Castenedolo (BS)</h2>
-        <p class="muted" style="margin-top:14px">Sito B2B per un'azienda di elettronica industriale: catalogo prodotti, pagine di presentazione e richiesta di preventivo dal sito.</p>
-        <div class="facts">
-          <div><b>Pagine</b>Home, chi siamo, catalogo, casi studio, contatti, privacy, cookie</div>
-          <div><b>Funzioni</b>Catalogo, filtri, mappa, richiesta preventivo</div>
-          <div><b>Controlli</b>Lint, typecheck, build, audit dipendenze</div>
-          <div><b>Stato</b>In pubblicazione sul dominio del cliente</div>
+  <section class="sec limeb" id="caso-studio">
+    <div class="wrap">
+      <div class="case-head"><h2 class="cn" style="font-size:clamp(5rem,17vw,16rem);max-width:none">AF Elektra</h2><span class="it">Castenedolo, Brescia</span></div>
+      <div class="case-grid">
+        <div>
+          <p class="lede" style="margin-top:0;max-width:32ch">Un sito B2B per un'azienda di elettronica industriale: catalogo prodotti e richiesta di preventivo direttamente dal sito.</p>
+          <div class="tags">
+            <span class="tag" style="--r:-2deg">Catalogo con filtri</span><span class="tag" style="--r:2deg">Mappa</span><span class="tag" style="--r:-1deg">Richiesta preventivo</span>
+            <span class="tag" style="--r:3deg">Privacy e cookie</span><span class="tag" style="--r:-3deg">Build e audit puliti</span>
+          </div>
+          <p>Stato: in pubblicazione sul dominio del cliente.</p>
+          <p class="quote"><span class="ph">[TESTIMONIANZA DEL CLIENTE: DA INSERIRE, con permesso scritto]</span></p>
         </div>
-        <blockquote class="quote"><span class="ph">[TESTIMONIANZA DEL CLIENTE: DA INSERIRE, con permesso scritto]</span></blockquote>
+        <div class="shot"><span class="ph">[SCREENSHOT DEL SITO AF ELEKTRA: DA INSERIRE]</span></div>
       </div>
-      <div class="shot" data-reveal><span class="ph">[SCREENSHOT DEL SITO AF ELEKTRA: DA INSERIRE]</span></div>
     </div>
   </section>
 
-  <section class="sec alt" id="chi-sono">
-    <div class="wrap about">
-      <div data-reveal>
-        <p class="eyebrow">Chi sono</p>
-        <h2>Luca Cozzi, 18 anni, Brescia.</h2>
-        <div class="shot" style="margin-top:24px;aspect-ratio:4/3"><span class="ph">[FOTO: DA INSERIRE]</span></div>
-      </div>
-      <div data-reveal>
-        <p>Sono un tecnico informatico di Brescia. Costruisco siti web e automazioni, e uso l'AI per lavorare piu' in fretta senza perdere il controllo di quello che consegno.</p>
-        <p>Non prometto di sapere tutto: capisco il problema, scelgo lo strumento piu' semplice e consegno qualcosa che funziona.</p>
-        <ol class="tl" style="margin-top:28px">
-          <li><strong>Apprendista sviluppatore</strong> · OlaMedia<br><small>PHP/Laravel, MariaDB, deploy su Plesk</small></li>
-          <li><strong>IFTS, programmazione database e AI</strong><br><small>2026-2027, in alternanza scuola/azienda</small></li>
-          <li><strong>Stage formativo, 2 anni</strong> · Dacuna Studio<br><small>Marketing, comunicazione, rapporto con i clienti</small></li>
-          <li><strong>Diploma di tecnico informatico</strong> · CFP Zanardelli, Brescia</li>
+  <section class="sec" id="chi-sono">
+    <div class="wrap">
+      <h2><span class="cn">Chi</span> <span class="it">sono.</span></h2>
+      <div class="about">
+        <p class="big">18 anni, di Brescia. <strong>Prima capisco il problema</strong>, poi scrivo il codice. Non prometto di saper fare tutto: scelgo lo strumento più semplice e consegno qualcosa che funziona.</p>
+        <ol class="tl">
+          <li><span class="when">Oggi</span><div><b>Apprendista sviluppatore</b>, OlaMedia<small>PHP/Laravel, MariaDB, deploy su Plesk</small></div></li>
+          <li><span class="when">2026-27</span><div><b>IFTS</b>, programmazione database e AI<small>In alternanza scuola e azienda</small></div></li>
+          <li><span class="when">2 anni</span><div><b>Stage formativo</b>, Dacuna Studio<small>Marketing, comunicazione, rapporto con i clienti</small></div></li>
+          <li><span class="when">Diploma</span><div><b>Tecnico informatico</b>, CFP Zanardelli<small>Brescia</small></div></li>
         </ol>
       </div>
-    </div>
-    <div class="wrap projects">
-      <article class="card" data-reveal><span class="badge">Online</span><h3>Life Hub</h3><p class="muted">App Django per spese, task, note e calendario, con 166 test automatici.</p></article>
-      <article class="card" data-reveal><span class="badge">Personale</span><h3>Second brain</h3><p class="muted">Archivio di note con metodo PARA, gestito con agenti AI.</p></article>
-      <article class="card" data-reveal><span class="badge">In costruzione</span><h3>Automazioni n8n</h3><p class="muted">Prototipi di flussi per PMI. Demo con dati finti in arrivo.</p></article>
+      <div class="works">
+        <div><span class="cn">Life Hub</span><span class="k">App Django online, 166 test automatici</span></div>
+        <div><span class="cn">Second brain</span><span class="k">Archivio di note con metodo PARA</span></div>
+        <div><span class="cn">Automazioni n8n</span><span class="k">Prototipi per PMI, demo in costruzione</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="sec contact" id="contatti">
-    <div class="wrap form-grid">
-      <div data-reveal>
-        <p class="eyebrow">Contatti</p>
-        <h2>Vuoi un controllo gratuito del tuo sito?</h2>
-        <p class="muted" style="margin:14px 0 22px">Scrivimi l'indirizzo del sito: ti rispondo con un report breve. Se preferisci parlarne a voce, prenota una call di 20 minuti.</p>
-        {SITE.bookingUrl
-          ? <a class="btn btn-g" href={SITE.bookingUrl} rel="noopener">Prenota una call</a>
-          : <p><span class="ph">[LINK PRENOTAZIONE CALL: DA INSERIRE]</span></p>}
-        <p style="margin-top:22px" class="muted">Oppure scrivi a <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <section class="sec pinkb" id="contatti">
+    <div class="wrap">
+      <h2><span class="it">Mandami</span> <span class="cn">il tuo sito.</span></h2>
+      <div class="form-grid">
+        <div>
+          <p class="lede" style="margin-top:0">Ti rispondo con un report breve, anche se poi non lavoriamo insieme. Se preferisci la voce, prenota 20 minuti.</p>
+          {SITE.bookingUrl
+            ? <p style="margin-top:22px"><a class="pill ink" href={SITE.bookingUrl} rel="noopener">Prenota una call</a></p>
+            : <p style="margin-top:22px"><span class="ph">[LINK PRENOTAZIONE CALL: DA INSERIRE]</span></p>}
+          <p class="mailbig"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+        <form id="contact-form" data-endpoint={SITE.formEndpoint} data-email={SITE.email} novalidate>
+          <label>Nome<input name="nome" required autocomplete="name" /></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Indirizzo del sito (se c'è)<input name="sito" autocomplete="url" inputmode="url" /></label>
+          <label>Cosa vuoi migliorare?<textarea name="messaggio" required></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Non compilare<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="check"><input type="checkbox" name="privacy" required /> <span>Ho letto l'<a href={`${base}/privacy/`}>informativa privacy</a>.</span></label>
+          <button class="pill ink" type="submit" style="justify-self:start">Invia la richiesta
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+          </button>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
-      <form id="contact-form" data-endpoint={SITE.formEndpoint} data-email={SITE.email} novalidate data-reveal>
-        <label>Nome<input name="nome" required autocomplete="name" /></label>
-        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
-        <label>Azienda e sito web (se c'e')<input name="sito" autocomplete="organization" /></label>
-        <label>Cosa vuoi migliorare?<textarea name="messaggio" required></textarea></label>
-        <div class="hp" aria-hidden="true"><label>Non compilare<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
-        <label class="check"><input type="checkbox" name="privacy" required /> <span>Ho letto l'<a href={`${base}/privacy/`}>informativa privacy</a>.</span></label>
-        <button class="btn btn-p" type="submit">Invia la richiesta</button>
-        <p class="status" id="form-status" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </section>
 
   <script>
-    // modulo contatti: invio al servizio configurato; se e' ancora un placeholder, apre la posta
+    // modulo: invio al servizio configurato; se e' un placeholder apre la posta
     const f = document.getElementById('contact-form') as HTMLFormElement | null;
     const st = document.getElementById('form-status');
     f?.addEventListener('submit', async (e) => {
@@ -175,18 +182,37 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       } catch { if (st) st.textContent = `Invio non riuscito. Scrivimi a ${f.dataset.email}.`; }
     });
 
-    // animazioni di comparsa (GSAP caricato in lazy-load, disattivato con prefers-reduced-motion)
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // occhi che seguono il puntatore (solo con movimento consentito)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('static')) {
+      const eyes = Array.from(document.querySelectorAll<HTMLElement>('.eye'));
+      addEventListener('pointermove', (ev) => {
+        eyes.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          const a = Math.atan2(ev.clientY - cy, ev.clientX - cx);
+          const dist = Math.min(r.width * 0.2, Math.hypot(ev.clientX - cx, ev.clientY - cy) / 14);
+          const p = el.firstElementChild as HTMLElement;
+          p.style.transform = `translate(${Math.cos(a) * dist}px, ${Math.sin(a) * dist}px)`;
+        });
+      }, { passive: true });
+
+      // comparse: GSAP in lazy-load alla prima interazione; solo spostamenti, il contenuto resta sempre visibile
+      let started = false;
       const run = async () => {
+        if (started) return; started = true;
         const { gsap } = await import('gsap');
         const { ScrollTrigger } = await import('gsap/ScrollTrigger');
         gsap.registerPlugin(ScrollTrigger);
-        document.querySelectorAll('[data-reveal]').forEach((el) => {
-          gsap.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-        });
+        const at = (trigger: Element) => ({ trigger, start: 'top 92%', once: true });
+        document.querySelectorAll('[data-reveal]').forEach((el) =>
+          gsap.from(el, { y: 48, duration: 0.9, ease: 'expo.out', scrollTrigger: at(el) }));
+        document.querySelectorAll<HTMLElement>('[data-wipe]').forEach((el, i) =>
+          gsap.from(el, { xPercent: i % 2 ? 14 : -14, duration: 1.1, ease: 'expo.out', scrollTrigger: at(el) }));
+        document.querySelectorAll('.sec .st, .tag').forEach((el) =>
+          gsap.from(el, { scale: 0.6, rotate: '-=14', duration: 0.8, ease: 'back.out(2)', scrollTrigger: at(el) }));
       };
-      const idle = (window as any).requestIdleCallback || ((fn: () => void) => setTimeout(fn, 800));
-      window.addEventListener('load', () => idle(run, { timeout: 2500 }), { once: true });
+      ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, run, { once: true, passive: true }));
+      addEventListener('load', () => setTimeout(run, 10000), { once: true });
     }
   </script>
 </Base>

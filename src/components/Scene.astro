@@ -1,19 +1,16 @@
 ---
-// Scena 3D decorativa. Fallback SVG statico sempre presente; Three.js viene caricato solo se il dispositivo lo consente.
+// Cursore 3D decorativo (lime, con bordo) che segue il puntatore. Il disegno SVG statico e' sempre presente come fallback.
 ---
-<div class="scene" id="scene" aria-hidden="true">
-  <svg class="fallback" viewBox="0 0 400 400" focusable="false">
-    <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6c49f2" stop-opacity=".45"/><stop offset="1" stop-color="#6c49f2" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="200" cy="200" r="190" fill="url(#g)"/>
-    <g stroke="#b7a2ff" stroke-opacity=".5" stroke-width="1.5" fill="none">
-      <path d="M200 110L120 200L200 290L280 200Z"/><path d="M200 110L200 290M120 200L280 200"/>
-      <path d="M200 110L90 120M120 200L70 250M280 200L330 150M200 290L250 340"/>
+<div class="stage" id="stage">
+  <svg class="fb" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+    <g transform="translate(110 40) rotate(-14 90 140)">
+      <path d="M0 0V250L62 192L104 292L148 273L106 175H190Z" fill="#D6F25B" stroke="#101014" stroke-width="8" stroke-linejoin="round"/>
     </g>
-    <g fill="#b7a2ff"><circle cx="200" cy="110" r="9"/><circle cx="120" cy="200" r="9"/><circle cx="280" cy="200" r="9"/><circle cx="200" cy="290" r="9"/><circle cx="90" cy="120" r="5"/><circle cx="70" cy="250" r="5"/><circle cx="330" cy="150" r="5"/><circle cx="250" cy="340" r="5"/></g>
   </svg>
+  <slot />
 </div>
 <script>
-  const box = document.getElementById('scene') as HTMLElement | null;
+  const box = document.getElementById('stage') as HTMLElement | null;
   const nav = navigator as any;
   const weak =
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -23,15 +20,15 @@
   function hasWebGL() {
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
   }
-  if (box && !weak && hasWebGL()) {
-    const start = async () => {
+  if (box && !weak) {
+    let started = false;
+    const go = async () => {
+      if (started) return; started = true;
+      if (!hasWebGL()) return; // il controllo apre un contesto GPU: lo faccio solo ora, non al caricamento
       const { initScene } = await import('../scripts/scene');
       initScene(box);
     };
-    // lazy-load: Three.js parte alla prima interazione, oppure dopo 6 secondi se l'utente non fa nulla
-    let started = false;
-    const go = () => { if (started) return; started = true; start(); };
     ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, go, { once: true, passive: true }));
-    addEventListener('load', () => setTimeout(go, 6000), { once: true });
+    addEventListener('load', () => setTimeout(go, 10000), { once: true });
   }
 </script>
