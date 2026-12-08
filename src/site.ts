@@ -5,7 +5,7 @@ export const SITE = {
   email: 'cozziluca1@gmail.com', // indirizzo gia' presente nel sito attuale
   github: 'https://github.com/cozzils',
   // Endpoint del servizio form (Formspree/Web3Forms). Finche' contiene DA_COMPLETARE il form apre il programma di posta.
-  formEndpoint: 'https://formspree.io/f/DA_COMPLETARE',
+  formEndpoint: 'https://formspree.io/f/xqpbaney',
   bookingUrl: '', // [DA INSERIRE] link per prenotare una call (es. Cal.com)
-  vat: '[DA INSERIRE: P.IVA / dati fiscali]',
+  vat: 'Prestazioni di lavoro autonomo occasionale, senza P.IVA',
 };

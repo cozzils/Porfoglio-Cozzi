@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const probs = ['Sito lento da telefono', 'Modulo che non invia', 'Nessuna anteprima quando lo condividi', 'Google non ti trova', 'Cookie fuori regola', 'Nessun modo di prenotare'];
 const arrow = 'M5 12h14M13 6l6 6-6 6';
 ---
-<Base title="Luca Cozzi · Siti web che portano richieste, a Brescia" description="Sviluppo siti web e piccole automazioni per le PMI di Brescia. Parti dal controllo gratuito del sito che hai oggi: ti dico cosa ti fa perdere richieste.">
+<Base title="Luca Cozzi · Siti web che portano richieste, a Brescia" description="Sviluppo siti web e piccole automazioni per le PMI di Brescia. Parti dall'analisi del sito che hai oggi: ti dico cosa ti fa perdere richieste.">
 
   <section class="hero">
     <div class="wrap hero-grid">
@@ -18,8 +18,8 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
           <span class="l"><span class="cn blue">richieste.</span></span>
         </h1>
         <div class="hero-copy">
-          <p>Sono Luca, sviluppatore di Brescia. Guardo il sito della tua azienda, ti dico cosa ti fa perdere contatti e, se vuoi, lo sistemo. Il controllo è gratis.</p>
-          <a class="pill" href="#contatti">Controllo gratuito
+          <p>Sono Luca, sviluppatore di Brescia. Guardo il sito della tua azienda, ti dico cosa ti fa perdere contatti e, se vuoi, lo sistemo. Si parte da un'analisi del sito a prezzo fisso.</p>
+          <a class="pill" href="#contatti">Analisi del sito
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
           </a>
         </div>
@@ -28,8 +28,8 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
         <span class="st pink" style="--r:7deg;top:6%;right:0">Per PMI di Brescia</span>
         <span class="st cobalt" style="--r:-6deg;bottom:30%;right:-2%">Prezzo fisso, scritto</span>
         <span class="eyes" style="--r:-8deg;top:2%;left:4%" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
-        <a class="badge" style="left:2%;bottom:0" href="#contatti" aria-label="Controllo gratuito del tuo sito senza impegno">
-          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#ring" textLength="230" lengthAdjust="spacing" style="font-size:11px">Controllo gratuito · del tuo sito · senza impegno · </textPath></text></svg>
+        <a class="badge" style="left:2%;bottom:0" href="#contatti" aria-label="Analisi del tuo sito a prezzo fisso">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#ring" textLength="230" lengthAdjust="spacing" style="font-size:11px">Analisi del tuo sito · prezzo fisso · report in 48 ore · </textPath></text></svg>
           <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
         </a>
       </Scene>
@@ -59,14 +59,14 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
         <div class="side"><span class="ph">[PREZZO DA DEFINIRE]</span><span>Tempi indicativi: 4-5 settimane</span></div>
       </article>
       <article class="row" data-reveal>
-        <div><h3 class="cn">Controllo del sito</h3><span class="sub">il report è gratis</span></div>
+        <div><h3 class="cn">Controllo del sito</h3><span class="sub">analisi a prezzo fisso</span></div>
         <ul>
           <li>Velocità da telefono, SEO tecnico, HTTPS</li>
           <li>Modulo contatti e cookie verificati</li>
           <li>2-3 pagine con le 5 priorità</li>
           <li>Facoltativo: pacchetto correzioni</li>
         </ul>
-        <div class="side"><span class="ph">[PREZZO CORREZIONI DA DEFINIRE]</span><span>Report in circa 48 ore lavorative (indicativo)</span></div>
+        <div class="side"><span class="ph">[PREZZO ANALISI DA DEFINIRE]</span><span>Report in circa 48 ore lavorative (indicativo)</span></div>
       </article>
       <article class="row" data-reveal>
         <div><h3 class="cn">Risposta in 5 minuti</h3><span class="sub">alle richieste che arrivano dal sito</span></div>
@@ -137,7 +137,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
       <h2><span class="it">Mandami</span> <span class="cn">il tuo sito.</span></h2>
       <div class="form-grid">
         <div>
-          <p class="lede" style="margin-top:0">Ti rispondo con un report breve, anche se poi non lavoriamo insieme. Se preferisci la voce, prenota 20 minuti.</p>
+          <p class="lede" style="margin-top:0">Raccontami cosa non funziona e ti mando un preventivo. Se preferisci la voce, prenota 20 minuti.</p>
           {SITE.bookingUrl
             ? <p style="margin-top:22px"><a class="pill ink" href={SITE.bookingUrl} rel="noopener">Prenota una call</a></p>
             : <p style="margin-top:22px"><span class="ph">[LINK PRENOTAZIONE CALL: DA INSERIRE]</span></p>}
@@ -171,7 +171,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
       const ep = f.dataset.endpoint || '';
       if (!ep || ep.includes('DA_COMPLETARE')) {
         const body = `Nome: ${d.get('nome')}%0D%0AEmail: ${d.get('email')}%0D%0ASito: ${d.get('sito')}%0D%0A%0D%0A${encodeURIComponent(String(d.get('messaggio')))}`;
-        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Controllo gratuito del sito')}&body=${body}`;
+        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Richiesta analisi del sito')}&body=${body}`;
         if (st) st.textContent = 'Si apre il tuo programma di posta per inviare la richiesta.';
         return;
       }
